@@ -9,24 +9,14 @@ const IMTPower float64 = 2
 
 func main() {
 	fmt.Println("___ Калькулятор индекса массы тела ___")
-	userWeight, userHeight := getUserInput()
-	IMT := calculateIMT(userWeight, userHeight)
-	outputResult(IMT)
-	switch {
-	case IMT < 16:
-		fmt.Println("Сильный дефицит массы тела")
-	case IMT < 18.5:
-		fmt.Println("Дефицит массы тела")
-	case IMT < 25:
-		fmt.Println("✨ Норма")
-	case IMT < 30:
-		fmt.Println("Избыточная масса тела")
-	case IMT < 35:
-		fmt.Println("Ожирение 1-й степени")
-	case IMT < 40:
-		fmt.Println("Ожирение 2-й степени")
-	default:
-		fmt.Println("Ожирение 3-й степени")
+	for {
+		userWeight, userHeight := getUserInput()
+		IMT := calculateIMT(userWeight, userHeight)
+		outputResult(IMT)
+		isRepeat := checkRepeatCalculation()
+		if !isRepeat {
+			break
+		}
 	}
 }
 
@@ -47,4 +37,30 @@ func calculateIMT(userWeight float64, userHeight float64) float64 {
 func outputResult(IMT float64) {
 	result := fmt.Sprintf("Ваш индекс массы тела: %v", IMT)
 	fmt.Println(result)
+	switch {
+	case IMT < 16:
+		fmt.Println("Сильный дефицит массы тела")
+	case IMT < 18.5:
+		fmt.Println("Дефицит массы тела")
+	case IMT < 25:
+		fmt.Println("✨ Норма")
+	case IMT < 30:
+		fmt.Println("Избыточная масса тела")
+	case IMT < 35:
+		fmt.Println("Ожирение 1-й степени")
+	case IMT < 40:
+		fmt.Println("Ожирение 2-й степени")
+	default:
+		fmt.Println("Ожирение 3-й степени")
+	}
+}
+
+func checkRepeatCalculation() bool {
+	var userChoise string
+	fmt.Print("Сделать еще расчет? (y/n):")
+	fmt.Scan(&userChoise)
+	if userChoise == "y" || userChoise == "Y" {
+		return true
+	}
+	return false
 }
